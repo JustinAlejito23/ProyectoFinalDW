@@ -1,0 +1,496 @@
+/* Reseteo general de estilos */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Estilos del cuerpo de la página */
+body {
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+    line-height: 1.3;
+    /*altura de línea de un texto*/
+    color: #2c3e50;
+    scroll-behavior: smooth;
+    /*transición animada*/
+    background: #f8f9fa;
+}
+
+/* Encabezado Pirncipal */
+.encabezado {
+    background: linear-gradient(135deg, #605a0f 0%, #0548ff 50%, #605a0f 100%);
+    color: rgb(255, 255, 255);
+    padding: 3rem 0;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Efecto de fondo animado */
+.encabezado::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('https://www.startpage.com/av/proxy-image?piurl=https%3A%2F%2Fpng.pngtree.com%2Fthumb_back%2Ffw800%2Fbackground%2F20240104%2Fpngtree-vectorized-linkedin-banner-with-seamless-gradient-texture-technology-image_13913254.png&sp=1759281048T24872d47e438e1e4afb6e22b2568c2333c337cb1f40fa8f2ddb2bdabb8018278') no-repeat bottom;
+    background-size: auto;
+    opacity: 0.2;
+}
+
+.encabezado h1 {
+    font-size: 3.5rem;
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+    position: relative;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    letter-spacing: 2px;
+}
+
+.encabezado p {
+    font-size: 1.2rem;
+    position: relative;
+    opacity: 0.9;
+}
+
+/* Barra de navegación */
+.navegacion {
+    background: rgb(255, 255, 255);
+    padding: 1rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(10px);
+    /* backdrop-filter: blur(10px); */
+}
+
+/* Contenedor navegacion  */
+
+.contenedor-navegacion {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Lista del menú de navegación */
+.menu-navegacion {
+    list-style: none;
+    display: flex;
+    gap: 2.4rem;
+    flex: 1;
+}
+
+/* Logo de la marca en la navegación */
+.logo-navegacion {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    color: #1a1a2e;
+    font-size: 1.8rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+
+/* Enlaces de navegación */
+.navegacion a {
+    color: #2c3e50;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s;
+    padding: 0.7rem 1.2rem;
+    border-radius: 8px;
+    position: relative;
+}
+
+.navegacion a::after {
+    content: '';
+    position: absolute;
+    bottom: 5px;
+    left: 50%;
+    width: 0;
+    height: 3px;
+    background: #eeae00;
+    transition: all 0.3s;
+    transform: translateX(-50%);
+}
+
+.navegacion a:hover {
+    color: #eeae00;
+}
+
+.navegacion a:hover::after {
+    width: 60%;
+}
+
+/* Contenedor principal de contenido */
+.contenedor {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+/* Sección de contenido */
+.seccion {
+    margin: 5rem 0;
+}
+
+/* Títulos de sección con diseño mejorado */
+.titulo-seccion {
+    text-align: center;
+    font-size: 3rem;
+    margin-bottom: 4rem;
+    color: #1a1a2e;
+    position: relative;
+    padding-bottom: 1.5rem;
+    font-weight: 700;
+}
+
+/* Línea decorativa bajo los títulos */
+.titulo-seccion::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 5px;
+    background: linear-gradient(90deg, #3f3f3f, #eeae00);
+    border-radius: 10px;
+}
+
+/* Grid de productos */
+.cuadricula-productos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2.5rem;
+}
+
+/* Tarjeta individual Efecto flips*/
+.tarjeta-producto {
+    perspective: 1300px;
+    /* Efecto Giratorio */
+    height: 400px;
+    /*tamaño de imagen*/
+    cursor: pointer;
+}
+
+/* Contenedor interno de la tarjeta */
+.interior-producto {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.8s cubic-bezier(0.4, 0.2, 0.2, 2);
+    transform-style: preserve-3d;
+}
+
+/* Rotación al hacer hover */
+.tarjeta-producto:hover .interior-producto {
+    transform: rotateY(170deg);
+    /*rotacion*/
+}
+
+/* Parte frontal y trasera */
+.frente-producto,
+.reverso-producto {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    transition: box-shadow 0.3s;
+}
+
+.tarjeta-producto:hover .frente-producto {
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+
+/* Parte frontal de la tarjeta */
+.frente-producto {
+    background: white;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Imagen del producto con efecto hover */
+.frente-producto img {
+    width: 100%;
+    height: 75%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.tarjeta-producto:hover .frente-producto img {
+    transform: scale(1.05);
+}
+
+/* Información del producto */
+.informacion-producto {
+    padding: 1.5rem;
+    text-align: center;
+    background: white;
+    position: relative;
+}
+
+.informacion-producto h3 {
+    color: #000000;
+    margin-bottom: 0.7rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+/* Precio del producto con diseño destacado */
+.precio {
+    color: #d61616;
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+
+/* Parte trasera de la tarjeta */
+.reverso-producto {
+    background: linear-gradient(135deg, #000000 0%, #f1ce03ee 100%);
+    color: white;
+    transform: rotateY(180deg);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 2.5rem;
+    text-align: center;
+}
+
+.reverso-producto h3 {
+    margin-bottom: 1.2rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.reverso-producto p {
+    margin-bottom: 2rem;
+    line-height: 1.8;
+    font-size: 1rem;
+}
+
+/* Botón de WhatsApp mejorado */
+.boton-whatsapp {
+    background: rgb(255, 255, 255);
+    color: #2afa00;
+    padding: 1rem 2rem;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    box-shadow: 0 5px 15px rgb(0, 0, 0); /*sobra borton*/
+}
+
+.boton-whatsapp:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    background: #25D366;
+    color: white;
+}
+
+/* Sección "Sobre Nosotros"*/
+#nosotros {
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    padding: 5rem 3rem;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+}
+
+#nosotros p {
+    max-width: 900px;
+    margin: 0 auto 2rem;
+    font-size: 1.2rem;
+    line-height: 2;
+    color: #555;
+}
+
+/* Sección de inicio/hero mejorada */
+#inicio {
+    background: linear-gradient(135deg, #605a0f 0%, #0548ff 50%, #605a0f 100%);
+    padding: 8rem 2rem;
+    text-align: center;
+    color: white;
+    margin: 0;
+    border-radius: 0 0 50px 50px;
+    position: relative;
+    overflow: hidden;
+}
+
+#inicio::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 20% 50%, rgba(233, 69, 96, 0.2) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(255, 107, 157, 0.2) 0%, transparent 50%);
+}
+
+#inicio h2 {
+    color: white;
+    font-size: 3.5rem;
+    margin-bottom: 1.5rem;
+    font-weight: 800;
+    position: relative;
+}
+
+#inicio h2::after {
+    display: none;
+}
+
+#inicio p {
+    font-size: 1.4rem;
+    margin-bottom: 3rem;
+    position: relative;
+    opacity: 0.95;
+}
+
+/* Botón explorar mejorado */
+.boton-explorar {
+    background: linear-gradient(135deg, #808015fb, #725401);
+    color: white;
+    padding: 1.2rem 3rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.2rem;
+    transition: all 0.3s;
+    display: inline-block;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    position: relative;
+}
+
+.boton-explorar:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+}
+
+/* Pie de página moderno */
+.pie-pagina {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    color: white;
+    padding: 4rem 2rem 2rem;
+    margin-top: 5rem;
+}
+
+/* Contenido del footer */
+.contenido-pie {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 3rem;
+    margin-bottom: 3rem;
+}
+
+.seccion-pie h3 {
+    margin-bottom: 1.5rem;
+    color: #a17700;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.seccion-pie p {
+    line-height: 1.8;
+    opacity: 0.9;
+}
+
+/* Iconos de redes sociales mejorados */
+.iconos-sociales {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.iconos-sociales a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 55px;
+    height: 55px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    color: white;
+    font-size: 1.5rem;
+    transition: all 0.3s;
+    text-decoration: none;
+    backdrop-filter: blur(10px);
+}
+
+.iconos-sociales a:hover {
+    transform: translateY(-8px) rotate(5deg);
+}
+
+/* Colores específicos para cada red social */
+.iconos-sociales a.facebook:hover {
+    background: #1877F2;
+    box-shadow: 0 10px 25px rgba(24, 119, 242, 0.5);
+}
+
+.iconos-sociales a.instagram:hover {
+    background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    box-shadow: 0 10px 25px rgba(188, 24, 136, 0.5);
+}
+
+.iconos-sociales a.gmail:hover {
+    background: #D44638;
+    box-shadow: 0 10px 25px rgba(212, 70, 56, 0.5);
+}
+
+/* Parte inferior del footer */
+.pie-inferior {
+    text-align: center;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* Diseño responsive para móviles */
+@media (max-width: 768px) {
+    .encabezado h1 {
+        font-size: 2.2rem;
+    }
+
+    .contenedor-navegacion {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .menu-navegacion {
+        gap: 1rem;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .titulo-seccion,
+    #inicio h2 {
+        font-size: 2.2rem;
+    }
+
+    .cuadricula-productos {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+
+    #inicio {
+        padding: 5rem 1.5rem;
+        border-radius: 0;
+    }
+
+    #inicio p {
+        font-size: 1.1rem;
+    }
+}
